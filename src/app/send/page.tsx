@@ -8,7 +8,7 @@ import { Card } from "@/components/Card";
 import { Waveform } from "@/components/Waveform";
 import { imageFileToPacketBits } from "@/lib/fskEncoder";
 import { playFskBits, fskBitsToSamples } from "@/lib/audioGenerator";
-import { BIT_DURATION_SEC } from "@/lib/constants";
+import { BIT_DURATION_SEC, MAX_FILE_SIZE_BYTES } from "@/lib/constants";
 
 export default function SendPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -18,6 +18,7 @@ export default function SendPage() {
   const [error, setError] = useState<string | null>(null);
   const [playProgress, setPlayProgress] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isConverting, setIsConverting] = useState(false);
   const audioContextRef = useRef<AudioContext | null>(null);
   const [waveformWidth, setWaveformWidth] = useState(600);
   useEffect(() => {
@@ -43,6 +44,10 @@ export default function SendPage() {
         setError("Please select an image file (PNG, JPEG, etc.).");
         return;
       }
+      if (f.size > MAX_FILE_SIZE_BYTES) {
+        setError(`File is too large. Maximum size is 5 MB (${(f.size / 1024 / 1024).toFixed(1)} MB selected).`);
+        return;
+      }
       setFile(f);
       setPreviewUrl(URL.createObjectURL(f));
     },
@@ -55,12 +60,15 @@ export default function SendPage() {
       return;
     }
     setError(null);
+    setIsConverting(true);
     try {
       const { bits: b } = await imageFileToPacketBits(file);
       setBits(b);
       setSamples(fskBitsToSamples(b));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Conversion failed.");
+    } finally {
+      setIsConverting(false);
     }
   }, [file]);
 
@@ -107,7 +115,7 @@ export default function SendPage() {
         <div className="mt-8 space-y-6">
           <Card>
             <label className="block text-sm font-medium text-black">
-              Upload image
+              Upload image (max 5 MB)
             </label>
             <input
               type="file"
@@ -133,17 +141,18 @@ export default function SendPage() {
                   Convert to audio
                 </h2>
                 <p className="mt-0.5 text-xs text-zinc-500">
-                  Encodes image as FSK tones. Use a small image for faster
-                  transfer.
+                  Encodes image as FSK tones. Large images (up to 5 MB) are
+                  compressed automatically.
                 </p>
               </div>
               <Button
                 variant="secondary"
-                icon={<Music className="h-4 w-4" />}
+                icon={!isConverting ? <Music className="h-4 w-4" /> : undefined}
                 onClick={handleConvert}
-                disabled={!file}
+                disabled={!file || isConverting}
+                loading={isConverting}
               >
-                Convert
+                {isConverting ? "Converting…" : "Convert"}
               </Button>
             </div>
             {samples && (

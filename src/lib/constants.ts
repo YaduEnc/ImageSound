@@ -17,11 +17,14 @@ export const BIT_DURATION_SEC = 0.06;
 /** Preamble: 0x55 repeated (alternating bits for sync). Length in bytes. */
 export const PREAMBLE_BYTES = 4;
 
-/** Bytes used for payload length (big-endian) */
-export const LENGTH_BYTES = 2;
+/** Bytes used for payload length (big-endian). 3 bytes = up to 16MB */
+export const LENGTH_BYTES = 3;
 
-/** Max payload size we support (bytes) — ~32KB base64 image is ~24KB raw */
-export const MAX_PAYLOAD_BYTES = 32 * 1024;
+/** Max payload size we support (bytes) — up to 5 MB for acoustic transfer */
+export const MAX_PAYLOAD_BYTES = 5 * 1024 * 1024;
+
+/** Max upload file size (bytes) — 5 MB */
+export const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
 
 /** Error correction: repeat each bit N times, decode by majority */
 export const BIT_REPETITION = 2;

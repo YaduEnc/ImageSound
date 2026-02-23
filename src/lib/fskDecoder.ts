@@ -73,13 +73,11 @@ export function decodePacket(repeatedBits: number[]): DecodeResult {
     return { ok: false, error: "Invalid header" };
   }
 
-  const payloadLength =
-    (lengthBytes[PREAMBLE_BYTES]! << 8) | lengthBytes[PREAMBLE_BYTES + 1]!;
-  if (
-    payloadLength <= 0 ||
-    payloadLength > MAX_PAYLOAD_BYTES ||
-    payloadLength > lengthBytes.length
-  ) {
+  let payloadLength = 0;
+  for (let i = 0; i < LENGTH_BYTES; i++) {
+    payloadLength = (payloadLength << 8) | (lengthBytes[PREAMBLE_BYTES + i] ?? 0);
+  }
+  if (payloadLength <= 0 || payloadLength > MAX_PAYLOAD_BYTES) {
     return { ok: false, error: "Invalid payload length" };
   }
 

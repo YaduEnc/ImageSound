@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Send, Mic, ArrowRight, Waves } from "lucide-react";
+import { Send, Mic, ArrowRight, Image, Speaker, Radio, ImagePlus } from "lucide-react";
 
 export default function Home() {
   return (
@@ -24,13 +24,52 @@ export default function Home() {
           </p>
         </header>
 
-        {/* How it works — minimal strip */}
+        {/* How it works */}
         <section
-          className="animate-fade-in animate-fill-both animate-delay-2 mt-10 flex items-center justify-center gap-2 text-zinc-400 sm:mt-12"
-          aria-hidden
+          className="animate-fade-in animate-fill-both animate-delay-2 mt-12 sm:mt-14"
+          aria-labelledby="how-it-works"
         >
-          <Waves className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.5} />
-          <span className="text-xs sm:text-sm">Speaker → Air → Microphone</span>
+          <h2 id="how-it-works" className="text-center text-sm font-medium uppercase tracking-widest text-zinc-400">
+            How it works
+          </h2>
+          <ol className="mx-auto mt-6 max-w-md space-y-5 sm:mt-8 sm:grid sm:grid-cols-4 sm:gap-4 sm:space-y-0">
+            <li className="flex items-start gap-4 sm:flex-col sm:items-center sm:text-center">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 sm:h-12 sm:w-12">
+                <Image className="h-5 w-5 text-black sm:h-6 sm:w-6" strokeWidth={1.8} />
+              </span>
+              <div>
+                <span className="font-medium text-black">1. Upload</span>
+                <p className="mt-0.5 text-sm text-zinc-500">Choose an image on the Send page.</p>
+              </div>
+            </li>
+            <li className="flex items-start gap-4 sm:flex-col sm:items-center sm:text-center">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 sm:h-12 sm:w-12">
+                <Speaker className="h-5 w-5 text-black sm:h-6 sm:w-6" strokeWidth={1.8} />
+              </span>
+              <div>
+                <span className="font-medium text-black">2. Play</span>
+                <p className="mt-0.5 text-sm text-zinc-500">Convert to sound and play from your speaker.</p>
+              </div>
+            </li>
+            <li className="flex items-start gap-4 sm:flex-col sm:items-center sm:text-center">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 sm:h-12 sm:w-12">
+                <Radio className="h-5 w-5 text-black sm:h-6 sm:w-6" strokeWidth={1.8} />
+              </span>
+              <div>
+                <span className="font-medium text-black">3. Listen</span>
+                <p className="mt-0.5 text-sm text-zinc-500">On the other device, open Receive and start listening.</p>
+              </div>
+            </li>
+            <li className="flex items-start gap-4 sm:flex-col sm:items-center sm:text-center">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 sm:h-12 sm:w-12">
+                <ImagePlus className="h-5 w-5 text-black sm:h-6 sm:w-6" strokeWidth={1.8} />
+              </span>
+              <div>
+                <span className="font-medium text-black">4. Decode</span>
+                <p className="mt-0.5 text-sm text-zinc-500">Decode and view the image. No cables or cloud.</p>
+              </div>
+            </li>
+          </ol>
         </section>
 
         {/* Primary CTAs — large touch targets, stacked on mobile */}
@@ -77,10 +116,13 @@ export default function Home() {
           </Link>
         </nav>
 
-        {/* Footer — minimal */}
+        {/* Footer */}
         <footer className="animate-fade-in-up animate-fill-both animate-delay-4 mt-16 border-t border-zinc-100 pt-8 text-center sm:mt-20">
           <p className="text-xs text-zinc-400">
             Use a small image and keep devices close for best results.
+          </p>
+          <p className="mt-4 text-xs font-medium text-zinc-500">
+            Developed by Yaduraj Singh
           </p>
         </footer>
       </main>
